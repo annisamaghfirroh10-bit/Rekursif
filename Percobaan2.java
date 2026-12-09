@@ -9,6 +9,23 @@ public class Percobaan2 {
         }
     }
 
+    static int hitungPangkatIteratif(int x, int y) {
+        int hasil = 1;
+        for (int i = 1; i <= y; i++) {
+            hasil *= x;
+        }
+        return hasil;
+    }
+
+    static String deretPangkat(int x, int y) {
+        if (y == 0) return "1";
+        String s = "";
+            for (int i = 0; i < y; i++) {
+                s += x + "x";
+            }
+            return s + "1";
+        }
+    
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -18,8 +35,14 @@ public class Percobaan2 {
         System.out.print("Pangkat: ");
         int pangkat = sc.nextInt();
 
-        System.out.println("Hasil " + bilangan + " pangkat " + pangkat + " = " + hitungPangkat(bilangan, pangkat));
+        int rekursif = hitungPangkat(bilangan, pangkat);
+        int iteratif = hitungPangkatIteratif(bilangan, pangkat);
 
+        if (rekursif == iteratif) {
+            System.out.println("Hasil kedua fungsi sama");
+        } else {
+            System.out.println("Hasil kedua fungsi berbeda");
+        }
         sc.close();
     }
 }
